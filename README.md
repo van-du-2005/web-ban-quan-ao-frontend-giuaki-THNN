@@ -1,24 +1,24 @@
-# Web Ban Quan Ao
+# Web Bán Quần Áo
 
-Du an website ban quan ao xay dung bang Next.js App Router, tap trung vao giao dien storefront hien dai, mobile-first va de mo rong.
+Dự án website bán quần áo xây dựng bằng Next.js App Router, tập trung vào giao diện storefront hiện đại, mobile-first và dễ mở rộng.
 
-## Muc tieu du an
+## Mục tiêu dự án
 
-- Xay dung luong mua hang mock frontend day du.
-- Uu tien trai nghiem mobile truoc, desktop sau.
-- To chuc code theo route group va runbook de maintain nhanh bang agent.
+- Xây dựng luồng mua hàng mock frontend đầy đủ.
+- Ưu tiên trải nghiệm mobile trước, desktop sau.
+- Tổ chức code theo route group và runbook để maintain nhanh bằng agent.
 
-## Tinh nang da hoan thanh
+## Tính năng đã hoàn thành
 
-- Trang chu storefront voi hero, danh sach san pham va layout dung chung.
-- Dang nhap demo voi credential co dinh: test123/test123.
-- Trang chi tiet san pham theo slug.
-- Gio hang mock frontend: them, tang, giam, xoa, tinh tong.
-- Checkout mock: form nguoi nhan, COD, tom tat don hang.
-- Trang dat hang thanh cong.
-- Trang chi tiet don hang mock sau checkout, trang thai mac dinh: Dang xu ly.
+- Trang chủ storefront với hero, danh sách sản phẩm và layout dùng chung.
+- Đăng nhập demo với credential cố định: test123/test123.
+- Trang chi tiết sản phẩm theo slug.
+- Giỏ hàng mock frontend: thêm, tăng, giảm, xóa, tính tổng.
+- Checkout mock: form người nhận, COD, tóm tắt đơn hàng.
+- Trang đặt hàng thành công.
+- Trang chi tiết đơn hàng mock sau checkout, trạng thái mặc định: Đang xử lý.
 
-## Cong nghe su dung
+## Công nghệ sử dụng
 
 - Next.js 16 (App Router)
 - React 19
@@ -26,40 +26,40 @@ Du an website ban quan ao xay dung bang Next.js App Router, tap trung vao giao d
 - Tailwind CSS v4
 - ESLint
 
-## Cau truc route chinh
+## Cấu trúc route chính
 
-- /: Trang chu storefront
-- /products/[slug]: Chi tiet san pham
-- /cart: Gio hang
-- /checkout: Thanh toan mock
-- /checkout/success: Dat hang thanh cong
-- /orders/[orderId]: Chi tiet don hang mock
-- /login: Dang nhap demo
+- /: Trang chủ storefront
+- /products/[slug]: Chi tiết sản phẩm
+- /cart: Giỏ hàng
+- /checkout: Thanh toán mock
+- /checkout/success: Đặt hàng thành công
+- /orders/[orderId]: Chi tiết đơn hàng mock
+- /login: Đăng nhập demo
 
-## Cai dat va chay du an
+## Cài đặt và chạy dự án
 
-Yeu cau:
+Yêu cầu:
 
-- Node.js 20+ (khuyen nghi dung ban LTS)
+- Node.js 20+ (khuyến nghị dùng bản LTS)
 - npm
 
-Cai dat dependencies:
+Cài đặt dependencies:
 
 ```bash
 npm install
 ```
 
-Chay moi truong development:
+Chạy môi trường development:
 
 ```bash
 npm run dev
 ```
 
-Mo trinh duyet tai dia chi:
+Mở trình duyệt tại địa chỉ:
 
 - http://localhost:3000
 
-## Script co san
+## Script có sẵn
 
 ```bash
 npm run dev
@@ -68,51 +68,57 @@ npm run build
 npm run start
 ```
 
-## Tai khoan dang nhap demo
+## Tài khoản đăng nhập demo
 
 - Username: test123
 - Password: test123
 
-## Luu tru mock data
+## Lưu trữ mock data
 
-- Gio hang duoc luu tren localStorage.
-- Don hang mock sau checkout duoc luu tren sessionStorage.
+- Giỏ hàng được lưu trên localStorage.
+- Đơn hàng mock sau checkout được lưu trên sessionStorage.
 
-## Kien truc thu muc (rut gon)
+## Kiến trúc thư mục (rút gọn)
 
 ```text
-src/ # ma nguon chinh cua ung dung
+src/ # mã nguồn chính của ứng dụng
 	app/ # route, layout, page theo Next.js App Router
-		(store)/ # nhom route storefront (co header/footer)
+		(store)/ # nhóm route storefront (có header/footer)
 			page.tsx
 			cart/page.tsx
 			checkout/page.tsx
 			checkout/success/page.tsx
 			orders/[orderId]/page.tsx
 			products/[slug]/page.tsx
-		(auth)/ # nhom route auth (layout toi gian, tach biet)
+		(auth)/ # nhóm route auth (layout tối giản, tách biệt)
 			login/page.tsx
-	components/ # UI/component tai su dung
-		layout/ # component bo cuc nhu header, footer
-	features/ # chia theo module nghiep vu
-		cart/ # logic va thanh phan lien quan gio hang
-	lib/ # helper, mock data, ham dung chung
+	components/ # UI/component tái sử dụng
+		layout/ # component bố cục như header, footer
+	features/ # chia theo module nghiệp vụ
+		cart/ # logic và thành phần liên quan giỏ hàng
+	lib/ # helper, mock data, hàm dùng chung
 		auth/mock-auth.ts
 		cart.ts
 		orders.ts
 		products.ts
+rules/ # runbook hướng dẫn maintain theo từng chức năng
+	cart.md
+	checkout.md
+	login.md
+	order-detail.md
+	product-detail.md
 ```
 
-## Gioi han hien tai
+## Giới hạn hiện tại
 
-- Chua co backend that cho cart, checkout va order.
-- Chua dong bo cart theo tai khoan nguoi dung.
-- Chua co thanh toan online that.
-- Chua co SEO metadata rieng cho tung san pham.
+- Chưa có backend thật cho cart, checkout và order.
+- Chưa đồng bộ cart theo tài khoản người dùng.
+- Chưa có thanh toán online thật.
+- Chưa có SEO metadata riêng cho từng sản phẩm.
 
-## Huong mo rong tiep theo
+## Hướng mở rộng tiếp theo
 
-- Tich hop backend tao don va quan ly trang thai don.
-- Dong bo gio hang theo tai khoan.
-- Bo sung SEO metadata cho product detail.
-- Mo rong bien the size/mau theo nhu cau kinh doanh.
+- Tích hợp backend tạo đơn và quản lý trạng thái đơn.
+- Đồng bộ giỏ hàng theo tài khoản.
+- Bổ sung SEO metadata cho product detail.
+- Mở rộng biến thể size/màu theo nhu cầu kinh doanh.
